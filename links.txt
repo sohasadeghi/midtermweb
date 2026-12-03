@@ -1,0 +1,8 @@
+نام و نام خانوادگی: سها صادقی
+شماره دانشجویی: ۴۰۰۳۱۰۷۰
+
+آدرس مخزن GitHub:
+https://github.com/sohasadeghi/midtermweb
+
+آدرس GitHub Pages:
+https://sohasadeghi.github.io/midtermweb/

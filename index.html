@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <title>آب و هوا | weather</title>
+    <!-- فونت Vazirmatn از گوگل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=9" />
+  </head>
+  <body class="has-earth" data-sky="idle">
+    <!-- زمین؛ قبل از انتخاب شهر -->
+    <div id="earth-stage" class="earth-stage" aria-hidden="true">
+      <span class="earth-stage__space"></span>
+      <img class="earth-photo" src="earth.png?v=9" alt="" />
+      <span class="earth-stage__vignette"></span>
+    </div>
+
+    <!-- آسمان متحرک -->
+    <div class="page-sky" aria-hidden="true">
+      <span class="page-sky__glow"></span>
+      <span class="page-sky__sun"></span>
+      <span class="page-sky__moon"></span>
+      <span class="page-sky__cloud page-sky__cloud--1"></span>
+      <span class="page-sky__cloud page-sky__cloud--2"></span>
+      <span class="page-sky__cloud page-sky__cloud--3"></span>
+      <span class="page-sky__cloud page-sky__cloud--4"></span>
+      <span class="page-sky__precip page-sky__precip--rain"></span>
+      <span class="page-sky__fog"></span>
+      <span class="page-sky__veil"></span>
+      <!-- دانه‌های برف -->
+      <div class="page-sky__precip page-sky__precip--snow">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <main class="app">
+      <!-- جستجو -->
+      <section class="search" aria-label="جستجوی شهر">
+        <form id="search-form" class="search__form">
+          <label class="search__label" for="city-input">نام شهر</label>
+          <div class="search__bar">
+            <div class="search__field">
+              <span class="search__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.25" />
+                  <path
+                    d="M16.8 16.8L21 21"
+                    stroke="currentColor"
+                    stroke-width="2.25"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <input
+                id="city-input"
+                class="search__input"
+                type="text"
+                name="city"
+                placeholder="نام شهر یا استان..."
+                autocomplete="off"
+              />
+            </div>
+            <button id="search-button" class="search__button" type="submit">
+              جستجو
+            </button>
+          </div>
+        </form>
+
+        <div id="recent-cities" class="recent-cities" hidden></div>
+
+        <!-- پیام وضعیت -->
+        <section
+          id="status"
+          class="status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></section>
+      </section>
+
+      <header class="intro-box">
+        <h1 id="app-title" class="app__title">آب و هوا</h1>
+        <p id="earth-caption" class="intro-box__caption">
+          شهری را جستجو کنید تا آب و هوای همان نقطه از زمین را ببینید
+        </p>
+      </header>
+
+      <!-- نتایج شهر -->
+      <section
+        id="city-results"
+        class="city-results"
+        aria-label="نتایج جستجو"
+        hidden
+      ></section>
+
+      <!-- هوای فعلی -->
+      <section
+        id="current-weather"
+        class="current-weather"
+        aria-label="هوای فعلی"
+        hidden
+      >
+        <div class="current-weather__card" id="current-card">
+          <!-- افکت داخل کارت -->
+          <div class="weather-fx" aria-hidden="true">
+            <span class="weather-fx__sun"></span>
+            <span class="weather-fx__moon"></span>
+            <span class="weather-fx__cloud weather-fx__cloud--a"></span>
+            <span class="weather-fx__cloud weather-fx__cloud--b"></span>
+            <span class="weather-fx__rain"></span>
+            <div class="weather-fx__snow">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="current-weather__content">
+            <div class="current-weather__main">
+              <span id="current-icon" class="current-weather__icon" aria-hidden="true"></span>
+              <div class="current-weather__readings">
+                <p id="current-description" class="current-weather__description"></p>
+                <div class="current-weather__temp-row">
+                  <p id="current-temp" class="current-weather__temp" dir="ltr"></p>
+                  <button id="unit-toggle" class="unit-toggle" type="button" hidden>
+                    تبدیل به °F
+                  </button>
+                </div>
+                <p id="current-feels" class="current-weather__feels"></p>
+              </div>
+              <div class="current-weather__place">
+                <p id="current-city" class="current-weather__city"></p>
+                <p id="current-country" class="current-weather__country"></p>
+              </div>
+            </div>
+
+            <dl class="current-weather__meta">
+              <div class="current-weather__chip current-weather__chip--humidity">
+                <div class="current-weather__chip-top">
+                  <span class="current-weather__chip-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 3.2C12 3.2 6.5 10.1 6.5 14.2a5.5 5.5 0 0 0 11 0C17.5 10.1 12 3.2 12 3.2Z"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <dt>رطوبت هوا</dt>
+                </div>
+                <div class="current-weather__chip-row">
+                  <dd id="current-humidity" dir="ltr"></dd>
+                  <p id="humidity-hint" class="current-weather__chip-hint"></p>
+                </div>
+                <div class="stat-meter" aria-hidden="true">
+                  <span id="humidity-fill" class="stat-meter__fill stat-meter__fill--humidity"></span>
+                </div>
+              </div>
+              <div class="current-weather__chip current-weather__chip--wind">
+                <div class="current-weather__chip-top">
+                  <span class="current-weather__chip-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M4 9h10.5a2.5 2.5 0 1 0-2.5-2.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M4 13h13a2.5 2.5 0 1 1-2.5 2.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M4 17h7.5a2 2 0 1 1-2 2"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <dt>سرعت باد</dt>
+                </div>
+                <div class="current-weather__chip-row">
+                  <dd id="current-wind" dir="ltr"></dd>
+                  <p id="wind-hint" class="current-weather__chip-hint"></p>
+                </div>
+                <div class="stat-meter" aria-hidden="true">
+                  <span id="wind-fill" class="stat-meter__fill stat-meter__fill--wind"></span>
+                </div>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- پیش‌بینی هفت‌روزه -->
+      <section
+        id="forecast"
+        class="forecast"
+        aria-label="پیش‌بینی هفت روز"
+        hidden
+      >
+        <h2 class="forecast__title">پیش‌بینی هفت روز</h2>
+        <div id="forecast-list" class="forecast__list"></div>
+      </section>
+    </main>
+
+    <script src="script.js?v=9"></script>
+  </body>
+</html>

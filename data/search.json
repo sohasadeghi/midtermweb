@@ -1,0 +1,20 @@
+{
+  "results": [
+    {
+      "id": 112931,
+      "name": "تهران",
+      "latitude": 35.6944,
+      "longitude": 51.4215,
+      "country": "ایران",
+      "admin1": "تهران"
+    },
+    {
+      "id": 41874,
+      "name": "اصفهان",
+      "latitude": 32.6572,
+      "longitude": 51.6776,
+      "country": "ایران",
+      "admin1": "اصفهان"
+    }
+  ]
+}
